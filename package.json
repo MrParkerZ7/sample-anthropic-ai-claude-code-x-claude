@@ -5,7 +5,8 @@
   "main": "dist/agent.js",
   "scripts": {
     "build": "tsc",
-    "start": "npx tsx src/agent.ts",
+    "start": "node dist/agent.js",
+    "start:ts": "npx tsx src/agent.ts",
     "dev": "npx tsx --watch src/agent.ts"
   },
   "keywords": [],
