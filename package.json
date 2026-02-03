@@ -7,12 +7,8 @@
     "build": "tsc",
     "agent": "node dist/agent.js",
     "agent:ts": "npx tsx src/agent.ts",
-    "agent:stream": "node dist/agent-stream.js",
-    "agent:stream:ts": "npx tsx src/agent-stream.ts",
     "chat": "node dist/chat.js",
     "chat:ts": "npx tsx src/chat.ts",
-    "chat:stream": "node dist/chat-stream.js",
-    "chat:stream:ts": "npx tsx src/chat-stream.ts",
     "dev": "npx tsx --watch src/agent.ts"
   },
   "keywords": [],

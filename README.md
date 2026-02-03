@@ -35,23 +35,17 @@ Alternatively, run `claude` in your terminal to authenticate - the SDK will use 
 | `npm run build` | Compile TypeScript to JavaScript |
 | `npm run agent` | Run compiled agent from `dist/` |
 | `npm run agent:ts` | Run agent from TypeScript source |
-| `npm run agent:stream` | Run compiled agent with streaming |
-| `npm run agent:stream:ts` | Run agent streaming from source |
 | `npm run chat` | Run compiled chat from `dist/` |
 | `npm run chat:ts` | Run chat from TypeScript source |
-| `npm run chat:stream` | Run compiled chat with streaming |
-| `npm run chat:stream:ts` | Run chat streaming from source |
 | `npm run dev` | Run agent with watch mode |
 
 ## Project Structure
 
 ```
 ├── src/
-│   ├── agent.ts         # Agent SDK example (autonomous tasks)
-│   ├── agent-stream.ts  # Agent SDK with streaming output
-│   ├── chat.ts          # SDK example (direct API calls)
-│   └── chat-stream.ts   # SDK with streaming output
-├── dist/                # Compiled output
+│   ├── agent.ts       # Agent SDK example (autonomous tasks)
+│   └── chat.ts        # SDK example (direct API calls)
+├── dist/              # Compiled output
 ├── package.json
 ├── tsconfig.json
 └── .env.example
