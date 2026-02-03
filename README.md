@@ -43,8 +43,8 @@ Alternatively, run `claude` in your terminal to authenticate - the SDK will use 
 
 ```
 ├── src/
-│   ├── agent.ts       # Agent SDK example (autonomous tasks)
-│   └── chat.ts        # SDK example (direct API calls)
+│   ├── agent.ts       # Agent SDK with interactive loop (no memory between queries)
+│   └── chat.ts        # Direct API with multi-turn conversation memory
 ├── dist/              # Compiled output
 ├── package.json
 ├── tsconfig.json
@@ -53,26 +53,22 @@ Alternatively, run `claude` in your terminal to authenticate - the SDK will use 
 
 ## Usage
 
-Build and run agent:
+Both examples run as interactive conversations. Type `exit` to quit.
+
+**Chat** (maintains conversation history):
 ```bash
-npm run build
-npm run agent
+npm run chat:ts
 ```
 
-Or run directly from source:
+**Agent** (each query is independent):
 ```bash
 npm run agent:ts
 ```
 
-Run chat example:
+Or build first and run from `dist/`:
 ```bash
 npm run build
-npm run chat
-```
-
-Or run from source:
-```bash
-npm run chat:ts
+npm run chat   # or npm run agent
 ```
 
 ## Resources
