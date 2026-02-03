@@ -1,25 +1,57 @@
 import "dotenv/config";
 import Anthropic from "@anthropic-ai/sdk";
+import * as readline from "readline";
 
 const client = new Anthropic();
 
-async function main() {
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+const messages: Anthropic.MessageParam[] = [];
+
+function prompt(question: string): Promise<string> {
+  return new Promise((resolve) => {
+    rl.question(question, resolve);
+  });
+}
+
+async function chat(userMessage: string): Promise<string> {
+  messages.push({ role: "user", content: userMessage });
+
   const response = await client.messages.create({
     model: "claude-sonnet-4-20250514",
     max_tokens: 1024,
-    messages: [
-      {
-        role: "user",
-        content: "Write a TypeScript function to validate an email address"
-      }
-    ]
+    messages
   });
 
-  // Extract text from response
-  for (const block of response.content) {
-    if (block.type === "text") {
-      console.log(block.text);
+  const assistantMessage = response.content
+    .filter((block): block is Anthropic.TextBlock => block.type === "text")
+    .map((block) => block.text)
+    .join("\n");
+
+  messages.push({ role: "assistant", content: assistantMessage });
+
+  return assistantMessage;
+}
+
+async function main() {
+  console.log("Chat with Claude (type 'exit' to quit)\n");
+
+  while (true) {
+    const userInput = await prompt("You: ");
+
+    if (userInput.toLowerCase() === "exit") {
+      console.log("Goodbye!");
+      rl.close();
+      break;
     }
+
+    if (!userInput.trim()) continue;
+
+    const response = await chat(userInput);
+    console.log(`\nClaude: ${response}\n`);
   }
 }
 
